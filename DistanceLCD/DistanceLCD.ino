@@ -1,7 +1,7 @@
 // Here we included our libraries
 #include <LiquidCrystal_I2C.h>
 #include <Wire.h>
-// this project show only the temperature and humidity on i2c 20x4 LCD
+// this project shows the distance measured by an HC-SR04 on an i2c 20x4 LCD
 // PIN OUT
 // A4 --SCL
 // A5 ---SDA
@@ -14,10 +14,10 @@
 // This is important
 // I am using a 20x4 LCD and the memory is 0x27 for this device
 
-LiquidCrystal_I2C lcd(0x27, 2, 1, 0, 4, 5, 6, 7, 3, POSITIVE);
+LiquidCrystal_I2C lcd(0x27, 20, 4);
 
 // For the LCD we use:
-// lcd.begin()
+// lcd.init()
 // lcd.clear()
 // lcd.print()
 // lcd.setCursor()
@@ -31,12 +31,11 @@ void setup(void)
  
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
-  lcd.begin(20,4); 
+  lcd.init();
+  lcd.backlight();
   lcd.clear(); 
   lcd.setCursor(0,0);
-  lcd.print("Twitter: @daniporras");       
-  lcd.setCursor(3, 1);
-  lcd.print("daniporras.xyz"); 
+  lcd.print("daniporras.es");       
 }
  
  
@@ -61,9 +60,11 @@ void loop(void)
 lcd.setCursor(0,2);
 lcd.print("We are using HC-SR04");
 
-/* And finally we put the humidity */
+/* And finally we put the distance */
 lcd.setCursor(0,3);
 lcd.print("Distance is:");
+lcd.setCursor(13,3);
+lcd.print("     "); // erase the previous value
 lcd.setCursor(13,3);
 lcd.print(distance);
 lcd.setCursor(18, 3);

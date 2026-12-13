@@ -14,7 +14,8 @@ OneWire oneWire(ONE_WIRE_BUS);
 // Pass our oneWire reference to Dallas Temperature.
 DallasTemperature sensors(&oneWire);
 // variable para enviar datos
-char msg[6];
+// "-127.00" (probe not connected) needs 7 characters plus the final zero
+char msg[8];
 
 
  

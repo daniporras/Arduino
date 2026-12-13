@@ -1,30 +1,30 @@
-Arduino NANO with DHT22 and I2C LCD 
+# HC-SR04 distance sensor with an I2C LCD
 
-In this proyect we will leart who conected a LCD and DHT22 with Arduino NANO.
+In this project you will learn how to connect an HC-SR04 ultrasonic sensor and a 20x4 I2C LCD to an Arduino Nano.
 
-##First Step
-We need the following libraries:
- `Wire.h`
- `LiquidCrystal_I2C.h`
+## Libraries
 
-##Second Step
-We made the connections with the wires:
+- LiquidCrystal_I2C (Frank de Brabander)
 
-LCD: 
+## Connections
 
-    A4 <--> SCL
-    A5 <--> SDA
-    
-HC-SR04
+| Part | Pin | Arduino |
+| --- | --- | --- |
+| LCD | SDA | A4 |
+| LCD | SCL | A5 |
+| HC-SR04 | Trig | D8 |
+| HC-SR04 | Echo | D7 |
 
-    D7 <--> Trig
-    D8 <--> Echo
+## LCD address
 
-##Thrid Step
-Configuring the LCD memory.
-In this project, i used a 20x4 Display and the memory i2c is 0x27. In other LCD, you might need a sketch to get you LCD memory.
+This display uses the address `0x27`. If yours is different, find it with an I2C scanner sketch and change this line:
 
-LiquidCrystal_I2C lcd(0x27, 2, 1, 0, 4, 5, 6, 7, 3, POSITIVE);
+```cpp
+LiquidCrystal_I2C lcd(0x27, 20, 4);
+```
 
-##Fourth Step
-Using my code, you will see the data on your LCD
+Upload the sketch and the distance in centimetres will appear on the LCD.
+
+![Distance on the LCD](IMG_0747.JPG)
+
+![Wiring of the HC-SR04 and the Arduino Nano](IMG_0749.JPG)

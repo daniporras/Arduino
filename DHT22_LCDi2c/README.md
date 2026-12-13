@@ -1,30 +1,28 @@
-Arduino NANO with DHT22 and I2C LCD 
+# DHT22 with an I2C LCD
 
-In this proyect we will leart who conected a LCD and DHT22 with Arduino NANO.
+In this project you will learn how to connect a DHT22 sensor and a 20x4 I2C LCD to an Arduino Nano.
 
-##First Step
-We need the following libraries:
- `DHT.h` 
- `Wire.h`
- `LiquidCrystal_I2C.h`
+## Libraries
 
-##Second Step
-We made the connections with the wires:
+- DHT sensor library (Adafruit)
+- LiquidCrystal_I2C (Frank de Brabander)
 
-LCD: 
+## Connections
 
-    A4 <--> SCL
-    A5 <--> SDA
-    
-DHT22
+| Part | Pin | Arduino |
+| --- | --- | --- |
+| LCD | SDA | A4 |
+| LCD | SCL | A5 |
+| DHT22 | Data | D5 |
 
-    D5 <--> DataSensor
+## LCD address
 
-##Thrid Step
-Configuring the LCD memory.
-In this project, i used a 20x4 Display and the memory i2c is 0x27. In other LCD, you might need a sketch to get you LCD memory.
+This display uses the address `0x27`. If yours is different, find it with an I2C scanner sketch and change this line:
 
-LiquidCrystal_I2C lcd(0x27, 2, 1, 0, 4, 5, 6, 7, 3, POSITIVE);
+```cpp
+LiquidCrystal_I2C lcd(0x27, 20, 4);
+```
 
-##Fourth Step
-Using my code, you will see the data on your LCD
+Upload the sketch and the temperature and humidity will appear on the LCD.
+
+![Temperature and humidity on the LCD](IMG_0746.JPG)
